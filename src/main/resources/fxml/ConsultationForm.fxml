@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.gestionpatients.controller.ConsultationFormController"
+      spacing="15" styleClass="form-container">
+    
+
+    
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+    
+    <!-- Titre du formulaire -->
+    <Label fx:id="formTitle" text="Nouvelle Consultation" styleClass="form-title"/>
+    
+    <!-- Formulaire -->
+    <GridPane hgap="15" vgap="10">
+        <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="150"/>
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="300"/>
+        </columnConstraints>
+        
+        <!-- Patient -->
+        <Label text="Patient *:" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="form-label"/>
+        <ComboBox fx:id="patientCombo" GridPane.columnIndex="1" GridPane.rowIndex="0" promptText="Sélectionner un patient"/>
+        
+        <!-- Date et heure de consultation -->
+        <Label text="Date et heure *:" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="form-label"/>
+        <HBox spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="1">
+            <DatePicker fx:id="dateConsultationPicker"/>
+            <Spinner fx:id="heureSpinner" editable="true" prefWidth="80"/>
+            <Label text="h"/>
+            <Spinner fx:id="minuteSpinner" editable="true" prefWidth="80"/>
+        </HBox>
+        
+        <!-- Médecin -->
+        <Label text="Médecin *:" GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="form-label"/>
+        <TextField fx:id="medecinField" GridPane.columnIndex="1" GridPane.rowIndex="2" promptText="Nom du médecin"/>
+        
+        <!-- Motif -->
+        <Label text="Motif *:" GridPane.columnIndex="0" GridPane.rowIndex="3" styleClass="form-label"/>
+        <TextArea fx:id="motifArea" GridPane.columnIndex="1" GridPane.rowIndex="3" promptText="Motif de la consultation" prefRowCount="3"/>
+        
+        <!-- Diagnostic -->
+        <Label text="Diagnostic:" GridPane.columnIndex="0" GridPane.rowIndex="4" styleClass="form-label"/>
+        <TextArea fx:id="diagnosticArea" GridPane.columnIndex="1" GridPane.rowIndex="4" promptText="Diagnostic établi" prefRowCount="3"/>
+        
+        <!-- Traitement -->
+        <Label text="Traitement:" GridPane.columnIndex="0" GridPane.rowIndex="5" styleClass="form-label"/>
+        <TextArea fx:id="traitementArea" GridPane.columnIndex="1" GridPane.rowIndex="5" promptText="Traitement prescrit" prefRowCount="3"/>
+        
+        <!-- Observations -->
+        <Label text="Observations:" GridPane.columnIndex="0" GridPane.rowIndex="6" styleClass="form-label"/>
+        <TextArea fx:id="observationsArea" GridPane.columnIndex="1" GridPane.rowIndex="6" promptText="Observations complémentaires" prefRowCount="3"/>
+        
+        <!-- Prix -->
+        <Label text="Prix (€):" GridPane.columnIndex="0" GridPane.rowIndex="7" styleClass="form-label"/>
+        <TextField fx:id="prixField" GridPane.columnIndex="1" GridPane.rowIndex="7" promptText="0.00"/>
+    </GridPane>
+    
+    <!-- Boutons d'action -->
+    <HBox spacing="15" alignment="CENTER_RIGHT">
+        <Button text="❌ Annuler" onAction="#annuler" styleClass="btn-secondary"/>
+        <Button text="💾 Enregistrer" onAction="#enregistrer" styleClass="btn-primary"/>
+    </HBox>
+</VBox>

@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.TextAlignment?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.gestionpatients.controller.MainController"
+      spacing="10" styleClass="main-container">
+    
+
+    
+    <!-- En-tête de l'application -->
+    <HBox styleClass="header" alignment="CENTER_LEFT">
+        <padding>
+            <Insets top="20" right="20" bottom="20" left="20"/>
+        </padding>
+        <Label text="🏥 Gestion des Consultations - Patients" styleClass="header-title"/>
+    </HBox>
+    
+    <!-- Barre d'onglets principale -->
+    <TabPane styleClass="main-tab-pane">
+        <Tab text="Patients" closable="false">
+            <VBox spacing="10" styleClass="tab-content">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+                
+                <!-- Barre d'outils pour les patients -->
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Button text="➕ Nouveau Patient" onAction="#nouveauPatient" styleClass="btn-primary"/>
+                    <Button text="✏️ Modifier" onAction="#modifierPatient" styleClass="btn-secondary"/>
+                    <Button text="🗑️ Supprimer" onAction="#supprimerPatient" styleClass="btn-danger"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <TextField fx:id="recherchePatient" promptText="Rechercher un patient..." prefWidth="300"/>
+                    <Button text="🔍 Rechercher" onAction="#rechercherPatients" styleClass="btn-secondary"/>
+                </HBox>
+                
+                <!-- Table des patients -->
+                <TableView fx:id="tablePatients" VBox.vgrow="ALWAYS" styleClass="data-table">
+                    <columns>
+                        <TableColumn text="ID" fx:id="colId" prefWidth="50"/>
+                        <TableColumn text="Nom" fx:id="colNom" prefWidth="150"/>
+                        <TableColumn text="Prénom" fx:id="colPrenom" prefWidth="150"/>
+                        <TableColumn text="N° Sécurité" fx:id="colNumeroSecu" prefWidth="120"/>
+                        <TableColumn text="Date Naissance" fx:id="colDateNaissance" prefWidth="120"/>
+                        <TableColumn text="Téléphone" fx:id="colTelephone" prefWidth="120"/>
+                        <TableColumn text="Email" fx:id="colEmail" prefWidth="200"/>
+                        <TableColumn text="Groupe Sanguin" fx:id="colGroupeSanguin" prefWidth="100"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+        
+        <Tab text="Consultations" closable="false">
+            <VBox spacing="10" styleClass="tab-content">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+                
+                <!-- Barre d'outils pour les consultations -->
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Button text="➕ Nouvelle Consultation" onAction="#nouvelleConsultation" styleClass="btn-primary"/>
+                    <Button text="✏️ Modifier" onAction="#modifierConsultation" styleClass="btn-secondary"/>
+                    <Button text="🗑️ Supprimer" onAction="#supprimerConsultation" styleClass="btn-danger"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <TextField fx:id="rechercheConsultation" promptText="Rechercher une consultation..." prefWidth="300"/>
+                    <Button text="🔍 Rechercher" onAction="#rechercherConsultations" styleClass="btn-secondary"/>
+                </HBox>
+                
+                <!-- Table des consultations -->
+                <TableView fx:id="tableConsultations" VBox.vgrow="ALWAYS" styleClass="data-table">
+                    <columns>
+                        <TableColumn text="ID" fx:id="colConsultationId" prefWidth="50"/>
+                        <TableColumn text="Patient" fx:id="colPatient" prefWidth="150"/>
+                        <TableColumn text="Date" fx:id="colDateConsultation" prefWidth="150"/>
+                        <TableColumn text="Motif" fx:id="colMotif" prefWidth="200"/>
+                        <TableColumn text="Diagnostic" fx:id="colDiagnostic" prefWidth="200"/>
+                        <TableColumn text="Médecin" fx:id="colMedecin" prefWidth="150"/>
+                        <TableColumn text="Prix" fx:id="colPrix" prefWidth="80"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+        
+        <Tab text="Statistiques" closable="false">
+            <VBox spacing="20" styleClass="tab-content">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+                
+                <Label text="📊 Statistiques Générales" styleClass="section-title"/>
+                
+                <GridPane hgap="20" vgap="15">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="200"/>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="200"/>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="200"/>
+                    </columnConstraints>
+                    
+                    <!-- Statistiques des patients -->
+                    <VBox styleClass="stat-card" GridPane.columnIndex="0">
+                        <padding>
+                            <Insets top="15" right="15" bottom="15" left="15"/>
+                        </padding>
+                        <Label text="👥 Patients" styleClass="stat-title"/>
+                        <Label fx:id="statTotalPatients" text="0" styleClass="stat-number"/>
+                        <Label text="Total des patients enregistrés" styleClass="stat-description"/>
+                    </VBox>
+                    
+                    <!-- Statistiques des consultations -->
+                    <VBox styleClass="stat-card" GridPane.columnIndex="1">
+                        <padding>
+                            <Insets top="15" right="15" bottom="15" left="15"/>
+                        </padding>
+                        <Label text="🏥 Consultations" styleClass="stat-title"/>
+                        <Label fx:id="statTotalConsultations" text="0" styleClass="stat-number"/>
+                        <Label text="Total des consultations" styleClass="stat-description"/>
+                    </VBox>
+                    
+                    <!-- Statistiques financières -->
+                    <VBox styleClass="stat-card" GridPane.columnIndex="2">
+                        <padding>
+                            <Insets top="15" right="15" bottom="15" left="15"/>
+                        </padding>
+                        <Label text="💰 Chiffre d'affaires" styleClass="stat-title"/>
+                        <Label fx:id="statChiffreAffaires" text="0 €" styleClass="stat-number"/>
+                        <Label text="Total des consultations payées" styleClass="stat-description"/>
+                    </VBox>
+                </GridPane>
+                
+                <Button text="🔄 Actualiser les statistiques" onAction="#actualiserStatistiques" styleClass="btn-primary"/>
+            </VBox>
+        </Tab>
+    </TabPane>
+</VBox>
